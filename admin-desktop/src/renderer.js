@@ -6,7 +6,7 @@ const CURSO_ESQUEMA = {
   mecanica_nivel1: [
     { modulo: 1, sesiones: 1 },
     { modulo: 2, sesiones: 9 },
-    { modulo: 3, sesiones: 4 },
+    { modulo: 3, sesiones: 22 },
     { modulo: 4, sesiones: 1 },
     { modulo: 5, sesiones: 1 },
     { modulo: 6, sesiones: 1 },
