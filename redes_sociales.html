@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <script>
         (function() {
             var logged = localStorage.getItem('sesion') === 'activa' || !!localStorage.getItem('sesionUsuario') || !!localStorage.getItem('usuario');
@@ -240,11 +241,21 @@
             }
 
             .feeds-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .feed-card {
+                min-width: 0;
+            }
+
+            .ig-profile-box strong {
+                overflow-wrap: anywhere;
             }
         }
 
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body onload="if (typeof mostrarUsuario === 'function') mostrarUsuario(); if (typeof updateAuthButtons === 'function') updateAuthButtons();">
@@ -259,6 +270,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html" class="active">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -278,7 +290,7 @@
     <div style="width:100%;">
 
         <header class="topbar">
-            <div class="topbar-left"><h2>Redes Sociales</h2></div>
+            <div class="topbar-left" style="display:flex;align-items:center;gap:10px;"><img src="USA ESTE ICONO ES SUPER PNG.png" alt="IDMC" style="width:36px;height:auto;"><h2>Redes Sociales</h2></div>
             <div class="topbar-right">
                 <div class="course-search-wrap">
                     <input id="topbarCourseInput" list="topbarCourseList" type="text" placeholder="Escribe un curso...">
@@ -453,9 +465,7 @@
     };
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
-
-
-
 

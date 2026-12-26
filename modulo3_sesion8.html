@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <title>Módulo 3 - Sesión 8</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <style>
         .topbar { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08); }
         .topbar .profile-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; cursor: pointer; }
@@ -51,6 +52,8 @@
         .btn-modulo-sec:hover { background: #cbd5e1; }
         @media (max-width: 900px) { .video-embed { aspect-ratio: 16 / 9; min-height: 220px; max-height: none; } }
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body onload="verificarSesion();">
 <div class="container">
@@ -60,6 +63,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -134,7 +138,7 @@
         <div class="progreso-bar">
             <div class="progreso-fill" id="progresoModulo3Fill"></div>
         </div>
-        <p class="progreso-desc" id="progresoModulo3Desc">0 de 9 sesiones completadas</p>
+        <p class="progreso-desc" id="progresoModulo3Desc">0 de 22 sesiones completadas</p>
     </section>
     <div class="modulo-actions">
         <a class="btn-modulo btn-modulo-sec" href="modulo3.html">Volver al módulo</a>
@@ -152,9 +156,9 @@
     var MODULO_ID = 'modulo3';
     var MODULO_NUM = 3;
     var SESION_NUM = 8;
-    var TOTAL_SESIONES = 9;
+    var TOTAL_SESIONES = 22;
 
-    window.verificarSesion = function() {
+    var iniciarSesionModulo3 = function() {
         loadTopbarAvatar();
         renderEstadoSesion();
         renderProgresoModulo();
@@ -228,8 +232,9 @@
         window.location.href = 'modulo3_sesion9.html';
     };
     window.logout = function() { ['perfilAvatar','avatar','userAvatar','profilePhoto','profileImage','avatarUrl'].forEach(function(k) { localStorage.removeItem(k); }); window.location.href = 'home.html'; };
-    window.addEventListener('DOMContentLoaded', function() { window.verificarSesion(); });
+    window.addEventListener('DOMContentLoaded', iniciarSesionModulo3);
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>

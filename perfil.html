@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <style>
         .topbar { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08); }
         .topbar .profile-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; cursor: pointer; }
@@ -244,9 +245,20 @@
         .perfil-box.view-mode #fotoPerfil { display: none; }
         .perfil-box.view-mode .edit-only { display: none !important; }
         .perfil-box.edit-mode .edit-only { display: flex !important; }
+        .perfil-box.edit-mode .cover-fields { display: grid !important; }
         /* Indicador modo edición */
         .perfil-box.edit-mode { outline: 2px solid #dbeafe; }
+
+        @media (max-width: 720px) {
+            .perfil-edit-btns { flex-wrap: wrap; min-width: 0; }
+            .cover-fields input { min-width: 0; width: 100%; }
+            .amigos-search-wrap { flex-wrap: wrap; }
+            .amigos-search-wrap input { min-width: 0; width: 100%; flex-basis: 100%; }
+            .amigos-grid { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+        }
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body onload="verificarSesion(); if(typeof mostrarUsuario==='function')mostrarUsuario();">
@@ -261,6 +273,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -276,7 +289,7 @@
     <div style="width:100%;">
 
         <header class="topbar">
-            <div class="topbar-left"><h2>Mi Perfil</h2></div>
+            <div class="topbar-left" style="display:flex;align-items:center;gap:10px;"><img src="USA ESTE ICONO ES SUPER PNG.png" alt="IDMC" style="width:36px;height:auto;"><h2>Mi Perfil</h2></div>
             <div class="topbar-right">
                                 <div class="course-search-wrap">
                     <input id="topbarCourseInput" list="topbarCourseList" type="text" placeholder="Escribe un curso...">
@@ -367,6 +380,9 @@
                                     <div class="field">
                                         <label>Correo electrónico</label>
                                         <input type="email" id="emailPerfil" placeholder="tu-correo@ejemplo.com">
+                                        <div id="correoVerificadoIndicador" style="margin-top: 8px; font-size: 0.85rem; display: none;">
+                                            <span id="correoEstado"></span>
+                                        </div>
                                     </div>
                                     <div class="field full">
                                         <label>Formación que posee</label>
@@ -623,16 +639,18 @@ function renderAmigos() {
 function escapeJs(s) { return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
 
 function guardarPerfil() {
-    // ---
+    // Guardar avatar en la key principal y alternativas
     let avatar = document.getElementById("avatar").value;
     if(avatar !== ""){
         localStorage.setItem("avatar", avatar);
+        localStorage.setItem("perfilAvatar", avatar);
         document.getElementById("avatarPreview").src = avatar;
     }
-    // ---
+    // Guardar cover en la key principal y alternativas
     let cover = document.getElementById("coverUrl") ? document.getElementById("coverUrl").value : '';
     if(cover !== ""){
         localStorage.setItem("cover", cover);
+        localStorage.setItem("perfilCover", cover);
         document.getElementById("coverPreview").src = cover;
     }
     // ---
@@ -701,6 +719,7 @@ function previewFoto() {
         reader.onload = function(e) {
             document.getElementById("avatarPreview").src = e.target.result;
             localStorage.setItem("avatar", e.target.result);
+            localStorage.setItem("perfilAvatar", e.target.result);
         };
         reader.readAsDataURL(file);
     }
@@ -713,6 +732,7 @@ function previewCover() {
         reader.onload = function(e) {
             document.getElementById("coverPreview").src = e.target.result;
             localStorage.setItem("cover", e.target.result);
+            localStorage.setItem("perfilCover", e.target.result);
         };
         reader.readAsDataURL(file);
     }
@@ -756,9 +776,60 @@ function cargarDatosPerfil() {
     document.getElementById("twitter").value       = localStorage.getItem("twitter") || '';
     document.getElementById("youtube").value       = localStorage.getItem("youtube") || '';
     document.getElementById("linkedin").value      = localStorage.getItem("linkedin") || '';
-    document.getElementById("avatar").value        = localStorage.getItem("avatar") || '';
+    
+    // Cargar avatar desde localStorage
+    var avatarValue = localStorage.getItem("avatar") || '';
+    document.getElementById("avatar").value = avatarValue;
+    if (avatarValue) {
+        var avatarPreview = document.getElementById("avatarPreview");
+        if (avatarPreview && typeof aplicarAvatarSeguro === 'function') {
+            aplicarAvatarSeguro(avatarPreview, avatarValue);
+        } else if (avatarPreview) {
+            avatarPreview.src = avatarValue;
+        }
+    }
+    
+    // Cargar cover desde localStorage
     var coverUrl = document.getElementById("coverUrl");
-    if (coverUrl) coverUrl.value = localStorage.getItem("cover") || '';
+    var coverValue = localStorage.getItem("cover") || '';
+    if (coverUrl) {
+        coverUrl.value = coverValue;
+        if (coverValue) {
+            var coverPreview = document.getElementById("coverPreview");
+            if (coverPreview && typeof aplicarCoverSeguro === 'function') {
+                aplicarCoverSeguro(coverPreview, coverValue);
+            } else if (coverPreview) {
+                coverPreview.src = coverValue;
+            }
+        }
+    }
+    
+    mostrarEstadoCorreoVerificado();
+}
+
+function mostrarEstadoCorreoVerificado() {
+    var usuario = localStorage.getItem('usuario');
+    if (!usuario) return;
+    
+    var usuarios = getUsuariosRegistrados();
+    var cuenta = usuarios.find(function(u) {
+        return (u.usuario || '').toLowerCase() === usuario.toLowerCase();
+    });
+    
+    var indicador = document.getElementById('correoVerificadoIndicador');
+    var estado = document.getElementById('correoEstado');
+    
+    if (!indicador || !estado) return;
+    
+    if (cuenta && cuenta.correoVerificado) {
+        indicador.style.display = 'block';
+        estado.innerHTML = '✅ <strong>Correo verificado</strong>';
+        estado.style.color = '#16a34a';
+    } else {
+        indicador.style.display = 'block';
+        estado.innerHTML = '⚠️ <strong>Correo no verificado</strong> (verifica en recuperación de contraseña)';
+        estado.style.color = '#ea580c';
+    }
 }
 
 function verificarPerfil() {
@@ -769,16 +840,36 @@ function verificarPerfil() {
     } else {
         document.getElementById("noCuenta").style.display = "none";
         document.getElementById("perfilContent").style.display = "block";
-    // ---
+    
         const avatar = localStorage.getItem("avatar");
-        if (typeof aplicarAvatarSeguro === 'function') {
-            aplicarAvatarSeguro(document.getElementById("avatarPreview"), avatar);
-            aplicarAvatarSeguro(document.getElementById('topbarAvatar'), avatar);
-        }
         const cover = localStorage.getItem("cover");
-        if (typeof aplicarCoverSeguro === 'function') {
-            aplicarCoverSeguro(document.getElementById("coverPreview"), cover);
+        
+        var avatarPreview = document.getElementById("avatarPreview");
+        var topbarAvatar = document.getElementById('topbarAvatar');
+        var coverPreview = document.getElementById("coverPreview");
+        
+        if (avatar && avatarPreview) {
+            if (typeof aplicarAvatarSeguro === 'function') {
+                aplicarAvatarSeguro(avatarPreview, avatar);
+            } else {
+                avatarPreview.src = avatar;
+            }
         }
+        if (avatar && topbarAvatar) {
+            if (typeof aplicarAvatarSeguro === 'function') {
+                aplicarAvatarSeguro(topbarAvatar, avatar);
+            } else {
+                topbarAvatar.src = avatar;
+            }
+        }
+        if (cover && coverPreview) {
+            if (typeof aplicarCoverSeguro === 'function') {
+                aplicarCoverSeguro(coverPreview, cover);
+            } else {
+                coverPreview.src = cover;
+            }
+        }
+        
         cargarDatosPerfil();
         renderMisCursosActual();
         if (window.location.hash === '#mis-cursos') {
@@ -855,7 +946,7 @@ function renderInsignias() {
 
     wrap.innerHTML =
         '<p style="font-weight:700; margin-bottom:16px;">Tus insignias de competencia:</p>' +
-        '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">' +
+        '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:14px;">' +
         INSIGNIAS_DEF.map(function(def) {
             var completo = true;
             for (var s = 1; s <= def.sesiones; s++) {
@@ -910,8 +1001,7 @@ function renderCertificados() {
     ];
 
     var disponibles = CERTIFICADOS.filter(function(c) {
-        if (typeof getContinuarSesionUrl !== 'function') return false;
-        return getContinuarSesionUrl(c.id) === 'modulo3_ejercicio4.html';
+        return typeof estaCursoCompletado === 'function' && estaCursoCompletado(c.id);
     });
 
     if (!disponibles.length) {
@@ -993,7 +1083,19 @@ function renderMisCursosActual() {
 <script src="app.js" defer></script>
 
 <script>
-verificarPerfil(); // Call after app.js loads
+document.addEventListener('DOMContentLoaded', verificarPerfil);
+
+// Recargar datos cuando se regresa a la pestaña
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+        verificarPerfil();
+    }
+});
+
+// Recargar datos cuando la ventana recibe el foco
+window.addEventListener('focus', function() {
+    verificarPerfil();
+});
 </script>
 
 <script>
@@ -1021,8 +1123,11 @@ verificarPerfil(); // Call after app.js loads
     };
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
+
+
 
 
 

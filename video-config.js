@@ -41,7 +41,8 @@ window.EXTERNAL_VIDEO_CONFIG = {
             18: { vimeoId: '' },
             19: { vimeoId: '' },
             20: { vimeoId: '' },
-            21: { vimeoId: '' }
+            21: { vimeoId: '' },
+            22: { vimeoId: '' }
         }
     }
 };

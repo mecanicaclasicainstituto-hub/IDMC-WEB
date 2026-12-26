@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <script>
         (function() {
             var logged = localStorage.getItem('sesion') === 'activa' || !!localStorage.getItem('sesionUsuario') || !!localStorage.getItem('usuario');
@@ -78,10 +79,15 @@
         }
         .lobby-logo-light {
             object-fit: contain;
-            background: #eef4ff;
+            background: transparent;
+        }
+        #lobbyLogo {
+            box-shadow: none !important;
         }
         @media (min-width: 769px) {
-            .lobby-logo-light { transform: scale(1.09); }
+            .lobby-wrap, .lobby-card { background: #fafafa; }
+            .lobby-card picture { width: 100%; max-width: 1536px; }
+            .lobby-logo-light { width: 54.7%; height: auto; transform: translateX(-0.8%) scale(1.09); }
         }
 
         .lobby-signin {
@@ -344,6 +350,8 @@
         }
 
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body onload="if (typeof mostrarUsuario === 'function') mostrarUsuario(); if (typeof updateAuthButtons === 'function') updateAuthButtons();">
@@ -357,6 +365,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -377,7 +386,7 @@
 
         <header class="topbar">
             <div class="topbar-left" style="display:flex;align-items:center;gap:10px;">
-                <img src="Icono IDMC.png" alt="IDMC" style="width:36px;height:auto;">
+                <img src="USA ESTE ICONO ES SUPER PNG.png" alt="IDMC" style="width:36px;height:auto;">
                 <h2>Instituto de Mecánica Clásica</h2>
             </div>
             <div class="topbar-right">
@@ -406,8 +415,8 @@
         <main class="lobby-wrap">
             <section class="lobby-card">
                 <picture>
-                    <source media="(max-width: 768px)" srcset="logo%20grande%20png.png" type="image/png">
-                    <img class="lobby-logo lobby-logo-light" src="NEW%20LOGO%20-%20copia.png" alt="Logo Instituto de Mecánica Clásica" onerror="this.onerror=null;this.src='avatar-default.svg'">
+                    <source media="(max-width: 768px)" srcset="LOBBY%20LOGO%20SUPER%20PNG.png" type="image/png">
+                    <img id="lobbyLogo" class="lobby-logo lobby-logo-light" src="LOBBY%20LOGO%20SUPER%20PNG.png" alt="Logo Instituto de Mecánica Clásica" onerror="this.onerror=null;this.src='avatar-default.svg'">
                 </picture>
             </section>
             <!-- Indicador de scroll -->
@@ -559,7 +568,9 @@
     elements.forEach(function(el) { observer.observe(el); });
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
+
 
 
