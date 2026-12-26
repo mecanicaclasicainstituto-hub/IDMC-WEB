@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body class="auth-page">
+<main class="auth-layout">
+    <section class="auth-intro">
+        <a class="auth-brand" href="index.html">
+            <img src="USA ESTE ICONO ES SUPER PNG.png" alt="">
+            <span>Instituto de<br><strong>Mecánica Clásica</strong></span>
+        </a>
+        <div class="auth-intro-content">
+            <span class="auth-eyebrow">LA FÍSICA ESTÁ EN TODO</span>
+            <h2>Entiende el movimiento.<br><em>Descubre el universo.</em></h2>
+            <p>Las grandes ideas empiezan con una pregunta. Continúa explorando la física a tu ritmo.</p>
+            <img class="auth-illustration" src="auth-physics.svg" alt="" aria-hidden="true">
+        </div>
+        <p class="auth-intro-footer">CURIOSIDAD <span>✦</span> CIENCIA <span>✦</span> DESCUBRIMIENTO</p>
+    </section>
+    <section class="auth-main">
+        <div class="auth-actions">
+            <button class="btn-invitado" type="button" onclick="entrarComoInvitado()">Explorar como invitado <span aria-hidden="true">↗</span></button>
+            <div id="authThemeControl" class="auth-theme-control"></div>
+        </div>
+        <div class="login-container">
+            <span class="auth-form-eyebrow">QUÉ BUENO VERTE DE NUEVO</span>
+            <h1>Iniciar sesión<span class="auth-dot">.</span></h1>
+            <p class="auth-subtitle">Tu próximo descubrimiento te espera.</p>
+            <p id="loginMsg" class="registro-msg" role="status" aria-live="polite"></p>
+            <label for="user">Usuario o correo electrónico</label>
+            <input type="text" id="user" placeholder="Tu usuario o correo" autocomplete="username">
+            <label for="pass">Contraseña</label>
+            <div class="password-field">
+                <input type="password" id="pass" placeholder="Tu contraseña" autocomplete="current-password">
+                <button class="password-toggle" type="button" onclick="alternarVisibilidadPassword('pass', this)" aria-label="Mostrar contraseña" aria-pressed="false"><span aria-hidden="true">👁</span></button>
+            </div>
+            <p class="auth-recovery"><a href="#recuperar-form" onclick="mostrarRecuperar()">¿Olvidaste tu contraseña?</a></p>
+            <button class="auth-submit" type="button" onclick="login()">Entrar a mi cuenta <span aria-hidden="true">→</span></button>
+            <div id="recuperar-form" class="auth-extra" style="display:none;">
+                <label for="recuperarEmail">Correo electrónico</label>
+                <input type="email" id="recuperarEmail" placeholder="Ingresa tu correo electrónico" autocomplete="email">
+                <button type="button" onclick="recuperarContrasena()">Enviar código</button>
+            </div>
+            <div id="recuperacionSection" class="verificacion-section" style="display:none;">
+                <h3>Recuperar contraseña</h3>
+                <p>Te enviamos un código a tu correo. Escríbelo y define tu nueva contraseña.</p>
+                <input type="text" id="codigoRecuperacion" placeholder="Código de recuperación" aria-label="Código de recuperación">
+                <div class="password-field">
+                    <input type="password" id="nuevaPassword" placeholder="Nueva contraseña" aria-label="Nueva contraseña" autocomplete="new-password">
+                    <button class="password-toggle" type="button" onclick="alternarVisibilidadPassword('nuevaPassword', this)" aria-label="Mostrar nueva contraseña" aria-pressed="false"><span aria-hidden="true">👁</span></button>
+                </div>
+                <div class="password-field">
+                    <input type="password" id="confirmarPassword" placeholder="Confirmar nueva contraseña" aria-label="Confirmar nueva contraseña" autocomplete="new-password">
+                    <button class="password-toggle" type="button" onclick="alternarVisibilidadPassword('confirmarPassword', this)" aria-label="Mostrar confirmación de contraseña" aria-pressed="false"><span aria-hidden="true">👁</span></button>
+                </div>
+                <div class="verify-actions">
+                    <button type="button" onclick="restablecerContrasena()">Cambiar contraseña</button>
+                    <button type="button" class="btn-sec" onclick="reenviarCodigoRecuperacion()">Reenviar código</button>
+                </div>
+            </div>
+            <p class="auth-switch">¿Aún no tienes cuenta? <a href="registro.html">Crear cuenta <span aria-hidden="true">→</span></a></p>
+        </div>
+        <p class="auth-main-footer">Instituto de Mecánica Clásica <span>·</span> Aprende a tu ritmo</p>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init({ publicKey: "lcpwVT5dW109ewCDq" });</script>
+<script src="app.js" defer></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

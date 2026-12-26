@@ -1,0 +1,96 @@
+plugins = []
+headers = []
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+  [functions."*"]
+
+[build]
+publish = "."
+publishOrigin = "default"
+
+  [build.environment]
+
+  [build.processing]
+
+    [build.processing.css]
+
+    [build.processing.html]
+
+    [build.processing.images]
+
+    [build.processing.js]
+
+  [build.services]
+
+[[redirects]]
+from = "/curso_algebra_lineal.html"
+to = "/cursos/curso_algebra_lineal.html"
+status = 301
+
+[[redirects]]
+from = "/curso_calculo_vectorial.html"
+to = "/cursos/curso_calculo_vectorial.html"
+status = 301
+
+[[redirects]]
+from = "/curso_electromagnetismo_nivel1.html"
+to = "/cursos/curso_electromagnetismo_nivel1.html"
+status = 301
+
+[[redirects]]
+from = "/curso_electromagnetismo_nivel2.html"
+to = "/cursos/curso_electromagnetismo_nivel2.html"
+status = 301
+
+[[redirects]]
+from = "/curso_electromagnetismo_nivel3.html"
+to = "/cursos/curso_electromagnetismo_nivel3.html"
+status = 301
+
+[[redirects]]
+from = "/curso_electroneumatica.html"
+to = "/cursos/curso_electroneumatica.html"
+status = 301
+
+[[redirects]]
+from = "/curso_fluidos_nivel1.html"
+to = "/cursos/curso_fluidos_nivel1.html"
+status = 301
+
+[[redirects]]
+from = "/curso_fluidos_nivel2.html"
+to = "/cursos/curso_fluidos_nivel2.html"
+status = 301
+
+[[redirects]]
+from = "/curso_fluidos_nivel3.html"
+to = "/cursos/curso_fluidos_nivel3.html"
+status = 301
+
+[[redirects]]
+from = "/curso_matematica_aplicada.html"
+to = "/cursos/curso_matematica_aplicada.html"
+status = 301
+
+[[redirects]]
+from = "/curso_mecanica_nivel1.html"
+to = "/cursos/curso_mecanica_nivel1.html"
+status = 301
+
+[[redirects]]
+from = "/curso_mecanica_nivel2.html"
+to = "/cursos/curso_mecanica_nivel2.html"
+status = 301
+
+[[redirects]]
+from = "/curso_mecanica_nivel3.html"
+to = "/cursos/curso_mecanica_nivel3.html"
+status = 301
+
+[[redirects]]
+from = "/curso_neumatica_basica.html"
+to = "/cursos/curso_neumatica_basica.html"
+status = 301
