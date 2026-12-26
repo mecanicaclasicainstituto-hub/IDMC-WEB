@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Mi Carrito</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
+    <style>
+        .topbar { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+        .topbar .profile-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; cursor: pointer; }
+        .topbar .cart-button { position: relative; }
+        .topbar .cart-count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: #ff5c5c; color: #fff; font-size: 0.7rem; padding: 0 5px; }
+        .profile-dropdown { min-width: 170px; }
+        
+        .carrito-container {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .carrito-items {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .carrito-resumen {
+            width: 320px;
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .carrito-resumen h3 {
+            margin-bottom: 20px;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+        
+        .resumen-total {
+            border-top: 2px solid #e2e8f0;
+            padding-top: 16px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 1.1rem;
+        }
+        
+        .carrito-resumen button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s ease;
+        }
+        
+        .carrito-resumen button:hover {
+            background: #1d4ed8;
+        }
+        
+        .carrito-vacio {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        
+        .carrito-vacio svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        .carrito-vacio h3 {
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .carrito-vacio p {
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+        
+        .carrito-vacio a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.2s ease;
+        }
+        
+        .carrito-vacio a:hover {
+            background: #1d4ed8;
+        }
+        
+        .recomendados-seccion {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .recomendados-seccion h2 {
+            color: #0f172a;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+        }
+        
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        
+        .recomendados-seccion .curso-card {
+            position: relative;
+            height: 100%;
+        }
+        
+        .curso-card-footer {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 12px;
+        }
+        
+        .curso-card-footer button {
+            flex: 1;
+            width: auto;
+            min-width: 0;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-carrito {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-carrito:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-lista {
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        
+        .btn-lista:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            .carrito-container {
+                flex-direction: column;
+            }
+            
+            .carrito-resumen {
+                width: 100%;
+                position: static;
+            }
+            
+            .cursos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body onload="verificarSesion();">
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2><a href="index.html" style="color:inherit;text-decoration:none;cursor:pointer;">Plataforma</a></h2>
+
+        <ul>
+            <li><a href="lobby.html">Lobby</a></li>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+            <li><a href="redes_sociales.html">Redes Sociales</a></li>
+            <li><a href="comunidad.html">Comunidad</a></li>
+            <li><a href="contactanos.html">Contáctanos</a></li>
+        </ul>
+
+        <button onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <div style="width:100%;">
+
+        <header class="topbar">
+            <div class="topbar-left"><h2>Mi Carrito</h2></div>
+            <div class="topbar-right">
+                <div class="course-search-wrap">
+                    <input id="topbarCourseInput" list="topbarCourseList" type="text" placeholder="Escribe un curso...">
+                    <datalist id="topbarCourseList">
+                        <option value="Mecánica Clásica">
+                        <option value="Mecánica de Fluidos">
+                        <option value="Matemática Básica">
+                    </datalist>
+                    <button type="button" onclick="irCursoDesdeBuscador()">Ir</button>
+                </div>
+                <div class="profile-menu">
+                    <img id="topbarAvatar" src="avatar-default.svg" alt="Perfil" class="profile-avatar" onclick="toggleProfileMenu()" onerror="this.onerror=null;this.src='avatar-default.svg'">
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="cursos.html">Todos los cursos</a>
+                        <a href="perfil.html#mis-cursos">Mis Cursos</a>
+                        <a href="lista_deseados.html">Lista de deseados</a>
+                        <a href="carrito.html">Mi Carrito</a>
+                        <a href="perfil.html">Editar perfil</a>
+                        <button type="button" onclick="logout()">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="contenido fade-in">
+            <div id="carritoContent"></div>
+        </main>
+
+    </div>
+
+</div>
+
+<script src="app.js" defer></script>
+
+<script>
+(function() {
+    function loadTopbarAvatar() {
+        var topbarAvatar = document.getElementById('topbarAvatar');
+        if (!topbarAvatar) return;
+        var avatar = localStorage.getItem('perfilAvatar') || localStorage.getItem('avatar') || localStorage.getItem('userAvatar') || localStorage.getItem('profilePhoto') || localStorage.getItem('profileImage') || localStorage.getItem('avatarUrl');
+        if (typeof aplicarAvatarSeguro === 'function') aplicarAvatarSeguro(topbarAvatar, avatar);
+    }
+    
+    function renderizarCarrito() {
+        var carritoContent = document.getElementById('carritoContent');
+        var carrito = JSON.parse(localStorage.getItem('misCursosCarrito') || '[]');
+        
+        if (!carritoContent) return;
+        
+        if (carrito.length === 0) {
+            carritoContent.innerHTML = `
+                <div class="carrito-vacio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    <h3>Tu carrito está vacío</h3>
+                    <p>Explora nuestros cursos y añade los que te interesen</p>
+                    <a href="cursos.html">Ver cursos</a>
+                </div>
+                <div class="recomendados-seccion">
+                    <h2>Cursos Recomendados</h2>
+                    <div class="cursos-grid" id="cursosRecomendados"></div>
+                </div>
+            `;
+            cargarCursosRecomendados();
+        } else {
+            var total = carrito.reduce(function(sum, curso) {
+                return sum + (parseFloat(curso.precio) || 0);
+            }, 0);
+            
+            var itemsHTML = carrito.map(function(curso) {
+                return `
+                    <div class="contact-box" style="margin-bottom:16px;">
+                        <div style="display:flex;justify-content:space-between;align-items:start;gap:16px;">
+                            <div style="flex:1;">
+                                <h3>${curso.nombre || 'Curso'}</h3>
+                                <p style="font-weight:700;color:#2563eb;margin-top:8px;">$${(parseFloat(curso.precio) || 0).toFixed(2)} MXN</p>
+                            </div>
+                            <button onclick="removerDelCarrito('${curso.nombre}')" style="background:#ff5c5c;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:700;">Quitar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            carritoContent.innerHTML = `
+                <div class="carrito-container">
+                    <div class="carrito-items">
+                        ${itemsHTML}
+                    </div>
+                    <div class="carrito-resumen">
+                        <h3>Resumen del Carrito</h3>
+                        <div class="resumen-item">
+                            <span>${carrito.length} curso${carrito.length !== 1 ? 's' : ''}</span>
+                            <span>$${total.toFixed(2)} MXN</span>
+                        </div>
+                        <div class="resumen-total">
+                            <span>Total</span>
+                            <span>$${total.toFixed(2)} MXN</span>
+                        </div>
+                        <button onclick="irPago()">Ir al Pago</button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
+    function cargarCursosRecomendados() {
+        var cursosRecomendados = [
+            {
+                nombre: 'Mecánica Clásica Nivel I', precio: '$200 MXN', url: 'cursos/curso_mecanica_nivel1.html',
+                descripcion: 'Fundamentos de cinemática, dinámica y leyes de Newton.',
+                banner: 'banner-mecanica', etiqueta: 'Mecánica Clásica',
+                icono: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+            },
+            {
+                nombre: 'Cálculo Vectorial', precio: 'Gratis', url: 'cursos/curso_calculo_vectorial.html',
+                descripcion: 'Gradiente, divergencia, rotacional, integrales de línea y de superficie, teoremas de Gauss y Stokes.',
+                banner: 'banner-calculo', etiqueta: 'Cálculo Vectorial',
+                icono: '<polygon points="12 3 3 20 21 20" fill="none"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="14" x2="15" y2="14"/>'
+            },
+            {
+                nombre: 'Mecánica de Fluidos I', precio: 'Próximamente', url: 'cursos/curso_fluidos_nivel1.html',
+                descripcion: 'Propiedades de los fluidos, estática y principio de Bernoulli.',
+                banner: 'banner-fluidos', etiqueta: 'Mecánica de Fluidos',
+                icono: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12c2.5-3 5-4.5 10-4.5S19.5 9 22 12c-2.5 3-5 4.5-10 4.5S4.5 15 2 12z"/><circle cx="12" cy="12" r="2" fill="rgba(255,255,255,0.5)" stroke="none"/>'
+            },
+            {
+                nombre: 'Electromagnetismo Clásico Nivel I', precio: 'Próximamente', url: 'cursos/curso_electromagnetismo_nivel1.html',
+                descripcion: 'Cargas eléctricas, campo y potencial eléctrico, ley de Gauss.',
+                banner: 'banner-electro', etiqueta: 'Electromagnetismo',
+                icono: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+            }
+        ];
+        
+        var container = document.getElementById('cursosRecomendados');
+        if (container) {
+            container.innerHTML = cursosRecomendados.map(function(curso) {
+                var precioText = curso.precio;
+                var disabled = curso.precio === 'Próximamente' ? ' disabled' : '';
+                var disabledStyle = curso.precio === 'Próximamente' ? 'opacity:0.5;cursor:not-allowed;' : '';
+                var gratis = curso.precio === 'Gratis';
+                var badge = gratis ? '&#127381; Gratuito' : '&#128274; De pago';
+                var badgeStyle = gratis ? ' style="background:linear-gradient(135deg,#14532d,#16a34a);"' : '';
+                var detalleStyle = gratis ? ' style="background:linear-gradient(135deg,#14532d,#16a34a 60%,#4ade80);"' : '';
+                return `
+                    <div class="curso-card">
+                        <span class="curso-lock-badge"${badgeStyle}>${badge}</span>
+                        <div class="curso-img-banner ${curso.banner}">
+                            <span class="banner-icon"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="54" height="54" aria-hidden="true">${curso.icono}</svg></span>
+                            <span class="banner-label">${curso.etiqueta}</span>
+                        </div>
+                        <h2>${curso.nombre}</h2>
+                        <p>${curso.descripcion}</p>
+                        <p class="curso-precio">${precioText}</p>
+                        <button class="btn-adquirir" type="button" onclick="window.location.href='${curso.url}'"${detalleStyle}>Ver detalles</button>
+                        <div class="curso-card-footer">
+                            <button class="btn-carrito" onclick="agregarRecomendadoAlCarrito('${curso.nombre}', '${precioText}')"${disabled} style="${disabledStyle}">Añadir</button>
+                            <button class="btn-lista" onclick="agregarALista('${curso.nombre}', '${precioText}', '${curso.url}')">♡ Lista</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+    
+    window.removerDelCarrito = function(nombre) {
+        var carrito = JSON.parse(localStorage.getItem('misCursosCarrito') || '[]');
+        carrito = carrito.filter(function(c) { return c.nombre !== nombre; });
+        localStorage.setItem('misCursosCarrito', JSON.stringify(carrito));
+        if (typeof updateCartBadge === 'function') updateCartBadge();
+        renderizarCarrito();
+    };
+    
+    window.agregarRecomendadoAlCarrito = function(nombre, precio) {
+        window.agregarAlCarrito(nombre, precio);
+        renderizarCarrito();
+    };
+    
+    window.agregarALista = function(nombre, precio, url) {
+        window.agregarCursoALista('lista_de_deseados', nombre, precio, url);
+    };
+    
+    window.irPago = function() {
+        window.location.href = 'pago.html';
+    };
+    
+    window.addEventListener('DOMContentLoaded', function() {
+        loadTopbarAvatar();
+        renderizarCarrito();
+    });
+    
+    window.logout = function() {
+        localStorage.removeItem('perfilAvatar');
+        localStorage.removeItem('avatar');
+        localStorage.removeItem('userAvatar');
+        localStorage.removeItem('profilePhoto');
+        localStorage.removeItem('profileImage');
+        localStorage.removeItem('avatarUrl');
+        window.location.href = 'home.html';
+    };
+})();
+</script>
+<script src="chat_comunidad_simple.js" defer></script>
+</body>
+</html>

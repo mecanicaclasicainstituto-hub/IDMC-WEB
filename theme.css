@@ -1,0 +1,490 @@
+.landing-theme-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+}
+
+:is(.course-search-wrap, .landing-theme-control, .auth-theme-control) .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #d5e0f0;
+    border-radius: 50%;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+}
+
+:is(.course-search-wrap, .landing-theme-control, .auth-theme-control) .theme-toggle:hover {
+    background: #e8f0ff;
+}
+
+:is(.course-search-wrap, .landing-theme-control, .auth-theme-control) .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+:is(.course-search-wrap, .landing-theme-control, .auth-theme-control) .theme-toggle:focus-visible {
+    outline: 2px solid #60a5fa !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .course-search-wrap input {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap)::before {
+        content: "Desliza para ver el diagrama →";
+        display: block;
+        padding: 8px 12px;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg[viewBox^="0 0 900"] {
+        min-width: 900px;
+    }
+
+    .modulo-page .fisica-img-wrap svg[viewBox^="0 0 480"] {
+        min-width: 480px;
+    }
+}
+
+@media screen {
+    html[data-theme="dark"] {
+        color-scheme: dark;
+        background: #0b1220 !important;
+    }
+
+    html[data-theme="dark"] body {
+        background: #0b1220 !important;
+        color: #e6edf8;
+    }
+
+    html[data-theme="dark"] :is(.topbar, .checkout-topbar, .sidebar, .auth-main, .hero,
+        .lobby-wrap, .lobby-card, .lobby-info-section, .pp-body, footer, .pp-footer) {
+        background: #101a2b !important;
+        border-color: #293950 !important;
+    }
+
+    html[data-theme="dark"] .container {
+        border-color: #293950 !important;
+    }
+
+    html[data-theme="dark"] .sidebar ul li {
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .detalle-page .detalle-list li {
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .filtros-panel .filtro-item {
+        border-color: #35465e;
+    }
+
+    html[data-theme="dark"] .detalle-page :is(.video-wrap, .video-embed, iframe, video, .separador-resenas) {
+        border-color: #405573 !important;
+    }
+
+    html[data-theme="dark"] .detalle-page :is(.total-votos, .resena-autor),
+    html[data-theme="dark"] .detalle-page .habilidad-item::before {
+        color: #b6c8dd;
+    }
+
+    html[data-theme="dark"] .detalle-page .barra-track {
+        background: #405573;
+    }
+
+    html[data-theme="dark"] :is(.recomendados-seccion, .resumen-total) {
+        border-color: #35465e;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-card, .ejercicio-wrap) {
+        background: #19263a !important;
+        border-color: #35465e !important;
+    }
+
+    html[data-theme="dark"] .descargable-card {
+        background: #19263a;
+        border-color: #35465e;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-item {
+        background: #24354d;
+        border-color: #405573;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-item:hover,
+    html[data-theme="dark"] .descargable-card .archivo-item:focus-visible {
+        background: #30455f;
+        border-color: #8db9ff;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-item:focus-visible {
+        outline: 2px solid #8db9ff !important;
+        outline-offset: 2px;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-icon {
+        background: #334861;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-info :is(strong, .nombre) {
+        color: #e6edf8;
+    }
+
+    html[data-theme="dark"] .descargable-card .archivo-info :is(small, .tipo) {
+        color: #b6c8dd;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.instruccion, .paso-desc, .enunciado-box, .tarea-item) {
+        background: #24354d !important;
+        border-color: #405573 !important;
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] .modulo-page .enunciado-box strong {
+        color: #a6c8ff;
+    }
+
+    html[data-theme="dark"] .modulo-page .tarea-texto {
+        color: #e6edf8;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap)::before {
+        color: #b6c8dd;
+    }
+
+    html[data-theme="dark"] .modulo-page .ejercicio-svg-wrap {
+        background: #152338;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg rect[fill="#f0f6ff"] {
+        fill: #152338;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg
+        :is(text[fill="#0f172a"], text[fill="#64748b"], text[fill="#475569"]):not(.svg-on-light) {
+        fill: #d7e5f6;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg
+        :is(text[fill="#1d4ed8"], text[fill="#2563eb"]):not(.svg-on-light) {
+        fill: #8db9ff;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg text[fill="#b45309"] {
+        fill: #fbbf24;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg text[fill="#dc2626"]:not(.svg-on-light) {
+        fill: #fca5a5;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg text[fill="#059669"] {
+        fill: #6ee7b7;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg line[stroke="#1d4ed8"] {
+        stroke: #8db9ff;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg marker path[fill="#1d4ed8"] {
+        fill: #8db9ff;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg line[stroke="#dc2626"] {
+        stroke: #f87171;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg marker path[fill="#dc2626"] {
+        fill: #f87171;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg line[stroke="#0f172a"] {
+        stroke: #94a3b8;
+    }
+
+    html[data-theme="dark"] .modulo-page :is(.ejercicio-svg-wrap, .fisica-img-wrap) svg rect[fill="#0f172a"] {
+        fill: #94a3b8;
+    }
+
+    html[data-theme="dark"] .recomendados-seccion .btn-lista {
+        background: #354b68;
+        border-color: #405573;
+        color: #e6edf8;
+    }
+
+    html[data-theme="dark"] .recomendados-seccion .btn-lista:hover {
+        background: #435d7e;
+    }
+
+    html[data-theme="dark"] .listas-sidebar {
+        background: transparent !important;
+        border-right-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] :is(.card, .course-card, .module-card, .modulo-card,
+        .curso-card, .sesion-card, .detalle-card, .objetivo-card, .acreditacion-card,
+        .progreso-box, .empty-progreso, .resumen-card, .curso-progreso-card,
+        .apuntes-sesion, .filtros-panel, .carrito-resumen, .carrito-vacio,
+        .checkout-card, .pp-card, .perfil-wrapper, .cover-section, .avatar-section,
+        .info-section, .bio-section, .social-section, .redes-card, .feed-card,
+        .nuevo-post, .post-card,
+        .user-modal, .modal, .modal-content, .dialog, .popup, .idmc-alert-card, .dropdown, .dropdown-menu,
+        .profile-dropdown, .selector-listas-opciones, .habilidades-section,
+        .resenas-section, .temario-box, .habilidad-item, .resena-item, .video-controls-lite,
+        .lista-item:not(.active), .lista-vacia, .contact-box, .pay-student-row,
+        .pay-student-avatar, .verificacion-section,
+        .auth-extra, .certificate, .locked-msg, .miembro-card, .miembros-dropdown, .amigos-dropdown,
+        .destacados-dropdown, .perfil-completo, .perfil-completo-seccion, .modal-bio,
+        .modal-stats .stat-box, .modal-curso-item, .chat-container, #chat-msgs,
+        #_cc_panel, ._cc_create_group_form, ._cc_call_form, #_calc_panel) {
+        background: #19263a !important;
+        border-color: #35465e !important;
+        color: #e6edf8;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, .2) !important;
+    }
+
+    html[data-theme="dark"] :is(.course-search-wrap, .topbar-quick-btn, .btn-sec,
+        .btn-secondary, .btn-modulo-sec, .btn-perfil-link, .btn-reiniciar,
+        .filtros-toggle-btn, .sidebar-btn-signup, .video-controls-lite, .post-progress,
+        .modal-social a, .perfil-completo .comentario-item, .resena-item,
+        .nuevo-post-actions .media-btns button,
+        ._cc_tabs, ._cc_messages, .cc_request_item, .cc_msg.other,
+        ._calc_head, ._calc_disp, ._cb:not(.act), #_calc_degbtn) {
+        background: #24354d !important;
+        color: #e6edf8 !important;
+        border-color: #405573 !important;
+    }
+
+    html[data-theme="dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+        textarea, select) {
+        background: #101c2e !important;
+        border-color: #405573 !important;
+        color: #f1f5fb !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] :is(input, textarea)::placeholder {
+        color: #a7b6ca !important;
+        opacity: 1;
+    }
+
+    html[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6, p, label, li, dt, dd, th, td) {
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] :is(.sidebar ul li a, .profile-dropdown a, .profile-dropdown button,
+        .selector-listas-opciones button,
+        .topbar-left h2, .topbar-quick-btn, .lista-item, .resumen-item, .resumen-total,
+        .detalle-list, .modulo-meta, .sesion-meta, .progreso-desc, .seek-time,
+        .video-controls-lite span, .amigo-nombre, .cc_friend_name, .cc_request_name,
+        ._calc_res, ._calc_head span, .order-title, .order-subtitle, .order-total-label,
+        .auth-main-footer, .auth-switch, .auth-subtitle, .scroll-hint,
+        .scroll-hint-label, .scroll-hint-arrow, .progreso-head span, .tab-button,
+        .checkout-topbar .brand, .pay-student-info .name, .miembro-card .miembro-fecha,
+        .miembro-card .miembro-rol, .resenas-promedio .num-grande, .barra-fila,
+        .cert-name, .cert-course, .cert-date strong, .cert-firma small) {
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] ._cc_tab.active {
+        color: #d7c2ff !important;
+    }
+
+    html[data-theme="dark"] .progreso-shell .resumen-card {
+        border-top-color: #609bff !important;
+    }
+
+    html[data-theme="dark"] .progreso-shell :is(.resumen-num, .progreso-row strong, .curso-meta) {
+        color: #b6d2ff !important;
+    }
+
+    html[data-theme="dark"] .progreso-shell :is(.progreso-bar, .btn-curso-sec) {
+        background: #354b68 !important;
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] .progreso-shell .btn-curso-sec:hover {
+        background: #435d7e !important;
+    }
+
+    html[data-theme="dark"] .listas-main .curso-card-price {
+        color: #b6c8dd;
+    }
+
+    html[data-theme="dark"] .listas-main .curso-card-actions button:not(.btn-remove) {
+        background: #354b68;
+        border-color: #405573;
+        color: #e6edf8;
+    }
+
+    html[data-theme="dark"] .listas-main .curso-card-actions button:not(.btn-remove):hover {
+        background: #435d7e;
+    }
+
+    html[data-theme="dark"] .perfil-wrapper :is(.perfil-box, .cursos-box, .tabs) {
+        background: #101c2e !important;
+        border-color: #35465e !important;
+    }
+
+    html[data-theme="dark"] .perfil-box.edit-mode {
+        outline-color: #536982;
+    }
+
+    html[data-theme="dark"] .perfil-wrapper .tab-button:not(.active):hover {
+        background: #354b68;
+    }
+
+    html[data-theme="dark"] .perfil-wrapper :is(.amigo-card, .solicitud-card) {
+        background: #19263a;
+        border-color: #35465e;
+    }
+
+    html[data-theme="dark"] .perfil-wrapper .amigos-section-title {
+        border-color: #35465e;
+    }
+
+    html[data-theme="dark"] :is(#misCursosListaWrap > div > a,
+        #certificadosWrap > div > a[href="certificado.html"], #insigniasWrap > div > div) {
+        background: #24354d !important;
+        border-color: #405573 !important;
+    }
+
+    html[data-theme="dark"] :is(#misCursosListaWrap > div > a > div,
+        #certificadosWrap > div > a > div > div, #insigniasWrap > div > div > div) {
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] :is(#misCursosListaWrap > p a, #insigniasWrap > div > div a) {
+        color: #8db9ff;
+    }
+
+    html[data-theme="dark"] :is(.red-link, .ig-profile-box, .ig-posts li) {
+        background: #24354d !important;
+        border-color: #405573 !important;
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] :is(.red-link i, .ig-profile-box strong, .fb-page a) {
+        color: #8db9ff;
+    }
+
+    html[data-theme="dark"] :is(.redes-list li, .ig-posts li) {
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.miembros-sidebar, .destacados-sidebar) {
+        background: transparent !important;
+        border-right-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.miembros-toggle, .amigos-toggle, .destacados-toggle,
+        .amigo-card, .destacado-card) {
+        background: #24354d !important;
+        border-color: #405573 !important;
+        color: #e6edf8 !important;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.amigo-card:hover, .destacado-card:hover) {
+        background: #354b68 !important;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.miembros-count, .amigos-count, .post-badge) {
+        background: #354b68;
+        color: #d3e4ff;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.amigo-estado, .destacado-author span, .destacado-stats,
+        .post-user span, .post-footer button:not(.liked):not([style])) {
+        color: #b6c8dd;
+    }
+
+    html[data-theme="dark"] .comunidad-layout :is(.post-footer button.liked, .post-footer button[style]) {
+        color: #fca5a5 !important;
+    }
+
+    html[data-theme="dark"] .comunidad-layout .post-footer {
+        border-color: #405573;
+    }
+
+    html[data-theme="dark"] :is(.sidebar ul li a:hover, .profile-dropdown a:hover,
+        .profile-dropdown button:hover, .selector-listas-opciones button:hover,
+        .cc_friend_item:hover, .cc_group_item:hover, li:hover) {
+        background: #293b55 !important;
+        color: #fff !important;
+    }
+
+    html[data-theme="dark"] .sidebar ul li a.nav-active,
+    html[data-theme="dark"] .lista-item.active {
+        background: #245de0 !important;
+        color: #fff !important;
+    }
+
+    html[data-theme="dark"] :is(.sidebar h2 a, .precio, .curso-precio,
+        .order-total-price, .auth-page .login-container a, .pp-card a,
+        .pp-footer a, .detalle-list a, .post-card a) {
+        color: #8db9ff !important;
+    }
+
+    html[data-theme="dark"] :is(.registro-msg.error, .amigo-msg.err) {
+        color: #fca5a5 !important;
+    }
+
+    html[data-theme="dark"] :is(.registro-msg.ok, .amigo-msg.ok) {
+        color: #86efac !important;
+    }
+
+    html[data-theme="dark"] :is(.hamburger-btn span) {
+        background: #dce8f8;
+    }
+
+    html[data-theme="dark"] :is(.course-search-wrap, .landing-theme-control, .auth-theme-control) .theme-toggle {
+        background: #334861 !important;
+        color: #ffe2a8 !important;
+        border-color: #536982 !important;
+    }
+
+    html[data-theme="dark"] .auth-main .btn-invitado {
+        background: #1c2b40 !important;
+        color: #e6edf8 !important;
+        border-color: #40546d !important;
+    }
+
+    html[data-theme="dark"] .auth-main .btn-invitado:hover {
+        background: #293d57 !important;
+    }
+
+    html[data-theme="dark"] :is(.topbar-left img[src*="USA ESTE ICONO"],
+        .hero > img[src*="Icono IDMC"], #lobbyLogo, .cert-logo, .cert-firma img) {
+        filter: invert(1) hue-rotate(180deg) !important;
+    }
+
+    html[data-theme="dark"] .cert-firma img {
+        mix-blend-mode: screen;
+    }
+
+    html[data-theme="dark"] :is(._cc_header h3, .curso-hero h1, .curso-hero p,
+        .modulo-hero h1, .modulo-hero p, .detalle-hero h1, .detalle-hero p) {
+        color: #fff !important;
+    }
+}

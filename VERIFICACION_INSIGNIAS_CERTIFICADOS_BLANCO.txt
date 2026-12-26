@@ -1,0 +1,96 @@
+================================================================================
+VERIFICACION: INSIGNIAS Y CERTIFICADOS - COLORES BLANCO TRADICIONAL
+================================================================================
+Fecha: 25/12/2026
+Estado: ✓ COMPLETADO
+
+SOLICITUD:
+─────────
+Cambiar los apartados de insignias y certificados para que mantengan su 
+color blanco tradicional (en lugar de los colores dorados/crema).
+
+ARCHIVOS MODIFICADOS:
+────────────────────
+
+1. ✓ perfil.html
+   ├─ Función: medallaInsigniaSvg()
+   │  └─ Cambio: Colores del SVG de insignia
+   │     • Gradiente: #fde68a → #e5e7eb / #c8952e → #d1d5db
+   │     • Cinta (ribbon): #60a5fa → #9ca3af
+   │     • Stroke: #8a5a12 → #6b7280
+   │     • Estrella: #fff (SIN CAMBIO - ya era blanca)
+   │
+   ├─ Función: renderInsignias() - Insignias completadas
+   │  └─ Cambios:
+   │     • Fondo: #fffdf5 → #fff (blanco)
+   │     • Borde: #c8a95a → #e2e8f0 (gris claro)
+   │     • Texto título: #92400e → #1f2937 (gris oscuro)
+   │     • Texto descripción: #a16207 → #6b7280 (gris neutral)
+   │
+   └─ Función: renderCertificados() - Tarjeta de certificados
+      └─ Cambios:
+         • Fondo: #fffdf5 → #fff (blanco)
+         • Borde: #c8a95a → #e2e8f0 (gris claro)
+         • Texto título: #92400e → #1f2937 (gris oscuro)
+         • Texto descripción: #a16207 → #6b7280 (gris neutral)
+
+2. ✓ verificar-insignia.html
+   └─ Función SVG (medallaInsigniaSvg inline)
+      └─ Cambios:
+         • Gradiente: #fde68a → #e5e7eb / #c8952e → #d1d5db
+         • Cinta (ribbon): #60a5fa → #9ca3af
+         • Stroke: #8a5a12 → #6b7280
+
+PALETA DE COLORES UTILIZADA:
+───────────────────────────
+- Fondo blanco: #fff
+- Bordes: #e2e8f0 (gris 100 de Tailwind)
+- Texto principal: #1f2937 (gris 800 de Tailwind)
+- Texto secundario: #6b7280 (gris 500 de Tailwind)
+- Gradientes: #e5e7eb → #d1d5db (grises claros de Tailwind)
+
+VISUALIZACIÓN ESPERADA:
+──────────────────────
+✓ Insignias completadas: Fondo blanco con borde gris, medallete gris y blanco
+✓ Certificados: Fondo blanco con borde gris, texto oscuro
+✓ Insignia de verificación: Colores grises en lugar de dorados
+
+COMPONENTES AFECTADOS:
+─────────────────────
+1. Perfil → Tab "Insignias"
+   - Insignias bloqueadas: SIN CAMBIO (mantienen fondo gris claro #f8fafc)
+   - Insignias completadas: AHORA BLANCAS CON BORDE GRIS
+
+2. Perfil → Tab "Certificados"
+   - Certificados disponibles: AHORA BLANCOS CON BORDE GRIS
+
+3. Página verificar-insignia.html
+   - Medallete en el SVG: AHORA GRIS EN LUGAR DE DORADO
+
+NOTAS IMPORTANTES:
+──────────────────
+• El certificado.html YA TENÍA fondo blanco (#fff)
+• Se mantuvieron todos los bordes dorados solo en el certificado.html
+  ya que ese es un documento oficial con estilo más formal
+• Las insignias y certificados en el perfil ahora usan esquema blanco/gris
+• El botón "Ver / compartir insignia" mantiene su color azul (#2563eb)
+• Todo es compatible con modo oscuro (theme.js)
+
+PRUEBAS RECOMENDADAS:
+───────────────────
+1. Ir a Perfil → Insignias
+2. Verificar que las insignias completadas tienen fondo blanco
+3. Ir a Perfil → Certificados
+4. Verificar que los certificados tienen fondo blanco
+5. Acceder a verificar-insignia.html (mediante enlace compartible)
+6. Verificar que el medallete es gris en lugar de dorado
+7. Probar en modo oscuro y claro
+
+VALIDACION:
+──────────
+✓ HTML válido
+✓ CSS válido (inline styles)
+✓ JavaScript sin cambios funcionales
+✓ Colores consistentes en ambos archivos
+
+================================================================================
