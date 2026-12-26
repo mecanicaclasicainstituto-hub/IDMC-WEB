@@ -11,87 +11,91 @@
             'background:linear-gradient(135deg,#2563eb,#1d4ed8);',
             'color:#fff;border:none;cursor:pointer;',
             'font-size:0.78rem;font-weight:700;letter-spacing:0.02em;',
-            'box-shadow:0 4px 18px rgba(37,99,235,0.38),0 1px 4px rgba(37,99,235,0.18);',
+            'box-shadow:0 2px 8px rgba(37,99,235,0.2);',
             'display:flex;align-items:center;justify-content:center;',
-            'transition:box-shadow 0.2s,transform 0.18s;',
+            'transition:box-shadow 0.3s ease,transform 0.2s ease;',
             'font-family:Poppins,sans-serif;',
         '}',
-        '#_calc_toggle:hover{box-shadow:0 6px 24px rgba(37,99,235,0.5),0 2px 6px rgba(37,99,235,0.25);transform:scale(1.07);}',
+        '#_calc_toggle:hover{box-shadow:0 4px 16px rgba(37,99,235,0.28);transform:scale(1.05);}',
         '#_calc_toggle:active{transform:scale(0.95);}',
 
         '#_calc_panel{',
             'position:fixed;bottom:88px;right:24px;z-index:9989;',
-            'width:304px;background:#fff;border-radius:20px;',
-            'box-shadow:0 20px 60px rgba(15,23,42,0.14),0 4px 16px rgba(15,23,42,0.06);',
-            'border:1px solid #e2e8f0;font-family:Poppins,sans-serif;',
+            'width:320px;background:linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);border-radius:16px;',
+            'box-shadow:0 10px 32px rgba(15,23,42,0.08),0 2px 8px rgba(15,23,42,0.04);',
+            'border:1px solid rgba(229,231,235,0.6);font-family:Poppins,sans-serif;',
             'overflow:hidden;transform-origin:bottom right;',
-            'transition:transform 0.22s cubic-bezier(.4,0,.2,1),opacity 0.22s ease;',
+            'transition:transform 0.25s cubic-bezier(.4,0,.2,1),opacity 0.25s ease;',
+            'backdrop-filter:blur(10px);',
         '}',
-        '#_calc_panel._calc_hidden{transform:scale(0.88) translateY(8px);opacity:0;pointer-events:none;}',
+        '#_calc_panel._calc_hidden{transform:scale(0.9) translateY(12px);opacity:0;pointer-events:none;}',
 
         '._calc_head{',
-            'background:#fff;padding:12px 14px 11px;',
+            'background:linear-gradient(90deg,#f9fafb,#ffffff);padding:14px 16px;',
             'display:flex;align-items:center;justify-content:space-between;',
-            'border-bottom:1px solid #e2e8f0;',
+            'border-bottom:1px solid rgba(229,231,235,0.4);',
         '}',
-        '._calc_head span{color:#1e40af;font-size:0.84rem;font-weight:700;letter-spacing:0.03em;}',
+        '._calc_head span{color:#0f172a;font-size:0.88rem;font-weight:600;letter-spacing:0.03em;}',
         '._calc_head button{',
-            'background:none;border:none;color:#94a3b8;',
-            'cursor:pointer;font-size:1rem;line-height:1;padding:3px 7px;border-radius:6px;',
-            'transition:color 0.15s,background 0.15s;',
+            'background:none;border:none;color:#9ca3af;',
+            'cursor:pointer;font-size:0.95rem;line-height:1;padding:4px 8px;border-radius:6px;',
+            'transition:color 0.2s,background 0.2s;',
         '}',
-        '._calc_head button:hover{color:#1e293b;background:#f1f5f9;}',
+        '._calc_head button:hover{color:#4b5563;background:rgba(0,0,0,0.04);}',
 
-        '._calc_disp{background:#f8fafc;padding:10px 16px 10px;border-bottom:1px solid #e2e8f0;}',
-        '._calc_toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}',
+        '._calc_disp{background:rgba(248,250,252,0.6);padding:12px 16px;border-bottom:1px solid rgba(229,231,235,0.4);}',
+        '._calc_toprow{display:flex;align-items:center;justify-content:flex-end;margin-bottom:4px;}',
         '._calc_expr{',
-            'color:#94a3b8;font-size:0.75rem;text-align:right;min-height:17px;flex:1;',
+            'color:#a0aec0;font-size:0.74rem;text-align:right;min-height:16px;flex:1;',
             'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;',
-            'font-family:"Courier New",monospace;',
+            'font-family:"Courier New",monospace;letter-spacing:0.01em;',
         '}',
         '._calc_res{',
-            'color:#1e293b;font-size:1.65rem;font-weight:700;text-align:right;',
+            'color:#0f172a;font-size:1.75rem;font-weight:700;text-align:right;',
             'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;',
-            'font-family:"Courier New",monospace;min-height:38px;',
+            'font-family:"Courier New",monospace;min-height:40px;letter-spacing:-0.02em;',
+            'line-height:1.1;',
         '}',
 
         '#_calc_degbtn{',
-            'flex-shrink:0;font-size:0.65rem;font-weight:700;letter-spacing:0.05em;',
-            'padding:3px 8px;border-radius:20px;cursor:pointer;border:1px solid #bfdbfe;',
-            'background:#eff6ff;color:#1d4ed8;',
-            'transition:background 0.15s,color 0.15s,border-color 0.15s;',
-            'font-family:Poppins,sans-serif;',
+            'flex-shrink:0;font-size:0.65rem;font-weight:600;letter-spacing:0.04em;',
+            'padding:4px 10px;border-radius:18px;cursor:pointer;border:1px solid #dbeafe;',
+            'background:#eff6ff;color:#1e40af;',
+            'transition:all 0.2s ease;',
+            'font-family:Poppins,sans-serif;text-transform:uppercase;',
         '}',
-        '#_calc_degbtn:hover{background:#dbeafe;}',
-        '#_calc_degbtn.rad{background:#f1f5f9;color:#475569;border-color:#cbd5e1;}',
-        '#_calc_degbtn.rad:hover{background:#e2e8f0;}',
+        '#_calc_degbtn:hover{background:#dbeafe;border-color:#93c5fd;}',
+        '#_calc_degbtn.rad{background:#f3f4f6;color:#6b7280;border-color:#d1d5db;}',
+        '#_calc_degbtn.rad:hover{background:#e5e7eb;border-color:#9ca3af;}',
 
-        '._calc_grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;}',
+        '._calc_grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:12px;}',
 
         '._cb{',
-            'border:1px solid #e2e8f0;cursor:pointer;font-family:Poppins,sans-serif;',
-            'font-size:0.84rem;font-weight:600;padding:12px 4px;border-radius:11px;',
-            'background:#fff;color:#1e293b;',
-            'transition:background 0.13s,transform 0.1s,border-color 0.13s;',
+            'border:1px solid #e5e7eb;cursor:pointer;font-family:Poppins,sans-serif;',
+            'font-size:0.84rem;font-weight:500;padding:11px 2px;border-radius:9px;',
+            'background:#ffffff;color:#1f2937;',
+            'transition:all 0.15s ease;',
+            'box-shadow:0 1px 2px rgba(0,0,0,0.04);',
         '}',
-        '._cb:hover{background:#f8fafc;border-color:#cbd5e1;}',
-        '._cb:active{transform:scale(0.92);}',
+        '._cb:hover{background:#f9fafb;border-color:#d1d5db;box-shadow:0 2px 4px rgba(0,0,0,0.05);}',
+        '._cb:active{transform:scale(0.94);box-shadow:inset 0 1px 2px rgba(0,0,0,0.05);}',
 
-        '._cb.fn{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}',
-        '._cb.fn:hover{background:#dbeafe;border-color:#93c5fd;}',
+        '._cb.fn{background:#f0f4ff;color:#2563eb;border-color:#bfdbfe;}',
+        '._cb.fn:hover{background:#e0eaff;border-color:#93c5fd;box-shadow:0 2px 6px rgba(37,99,235,0.1);}',
 
-        '._cb.op{background:#f1f5f9;color:#334155;border-color:#e2e8f0;}',
-        '._cb.op:hover{background:#e2e8f0;border-color:#cbd5e1;}',
+        '._cb.op{background:#f3f4f6;color:#374151;border-color:#d1d5db;}',
+        '._cb.op:hover{background:#e5e7eb;border-color:#9ca3af;box-shadow:0 2px 4px rgba(0,0,0,0.05);}',
 
         '._cb.act{',
             'background:linear-gradient(135deg,#2563eb,#1d4ed8);',
             'color:#fff;border-color:transparent;',
-            'box-shadow:0 3px 10px rgba(37,99,235,0.3);',
+            'box-shadow:0 2px 8px rgba(37,99,235,0.3);font-weight:600;',
         '}',
-        '._cb.act:hover{background:linear-gradient(135deg,#1d4ed8,#1e40af);box-shadow:0 4px 14px rgba(37,99,235,0.4);}',
+        '._cb.act:hover{background:linear-gradient(135deg,#1d4ed8,#1e40af);box-shadow:0 4px 12px rgba(37,99,235,0.35);}',
+        '._cb.act:active{box-shadow:inset 0 2px 4px rgba(0,0,0,0.1),0 2px 6px rgba(37,99,235,0.2);}',
 
-        '._cb.clr{background:#fff1f2;color:#e11d48;border-color:#fecdd3;}',
-        '._cb.clr:hover{background:#ffe4e6;border-color:#fda4af;}',
+        '._cb.clr{background:#fef1f2;color:#dc2626;border-color:#fecdd3;}',
+        '._cb.clr:hover{background:#fee2e2;border-color:#fca5a5;box-shadow:0 2px 6px rgba(220,38,38,0.1);}',
     ].join('');
     document.head.appendChild(style);
 
@@ -133,15 +137,19 @@
     degBtn.title = 'Cambiar entre grados y radianes';
 
     topRow.appendChild(exprEl);
-    topRow.appendChild(degBtn);
 
     var resEl = document.createElement('div');
     resEl.className = '_calc_res';
     resEl.id = '_cr';
     resEl.textContent = '0';
 
+    var bottomRow = document.createElement('div');
+    bottomRow.style.cssText = 'display:flex;justify-content:flex-start;align-items:center;margin-top:6px;';
+    bottomRow.appendChild(degBtn);
+
     disp.appendChild(topRow);
     disp.appendChild(resEl);
+    disp.appendChild(bottomRow);
 
     // Grid
     var grid = document.createElement('div');

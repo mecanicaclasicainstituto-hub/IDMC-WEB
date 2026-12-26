@@ -245,10 +245,73 @@
             .cert-date { text-align: center; }
             .cert-sello { text-align: center; }
         }
+
+        /* ── Modo oscuro: certificado siempre blanco ── */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+            }
+            .certificate {
+                background: #fff !important;
+                color: #0f172a !important;
+            }
+            .certificate::before {
+                border-color: rgba(200, 169, 90, 0.4) !important;
+            }
+            .cert-institute {
+                color: #64748b !important;
+            }
+            .cert-title {
+                color: #0f172a !important;
+            }
+            .cert-otorga {
+                color: #64748b !important;
+            }
+            .cert-name {
+                color: #1e3a8a !important;
+                border-bottom-color: #c8a95a !important;
+            }
+            .cert-desc {
+                color: #475569 !important;
+            }
+            .cert-course {
+                color: #0f172a !important;
+            }
+            .cert-date span {
+                color: #94a3b8 !important;
+            }
+            .cert-date strong {
+                color: #1e293b !important;
+            }
+            .cert-firma p {
+                color: #1e293b !important;
+            }
+            .cert-firma small {
+                color: #64748b !important;
+            }
+            .cert-firma-line {
+                border-top-color: #334155 !important;
+            }
+            .cert-felicidades p {
+                color: #c8a95a !important;
+            }
+            .locked-msg {
+                background: #fff !important;
+                color: #0f172a !important;
+            }
+            .locked-msg h2 {
+                color: #0f172a !important;
+            }
+            .locked-msg p {
+                color: #64748b !important;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="shadow-enhancements.css">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-
 <div id="appContent"></div>
 
 <script src="app.js" defer></script>
@@ -274,10 +337,7 @@
     }
 
     function cursoCompleto() {
-        if (typeof getContinuarSesionUrl !== 'function') return false;
-        // Si todas las sesiones están completadas, getContinuarSesionUrl devuelve el ejercicio final
-        var url = getContinuarSesionUrl(CURSO_ID);
-        return url === 'modulo3_ejercicio4.html';
+        return typeof estaCursoCompletado === 'function' && estaCursoCompletado(CURSO_ID);
     }
 
     function renderCertificado() {
@@ -291,7 +351,7 @@
             '</div>' +
             '<div class="cert-wrap">' +
                 '<div class="certificate">' +
-                    '<img src="Icono IDMC.png" alt="IDMC" class="cert-logo">' +
+                    '<img src="USA ESTE ICONO ES SUPER PNG.png" alt="IDMC" class="cert-logo">' +
                     '<p class="cert-institute">Instituto de Mecánica Clásica</p>' +
                     '<h1 class="cert-title">Certificado de Finalización</h1>' +
                     '<p class="cert-otorga">Se otorga el presente certificado a:</p>' +
@@ -338,5 +398,8 @@
     });
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
+
+

@@ -3,12 +3,12 @@
     if (document.getElementById('_cc_toggle')) return;
     var style = document.createElement('style');
     style.textContent = [
-        '#_cc_toggle{position:fixed;bottom:24px;right:84px;z-index:9990;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(37,99,235,0.38);display:flex;align-items:center;justify-content:center;transition:box-shadow 0.2s,transform 0.18s;font-family:Poppins,sans-serif;}',
+        '#_cc_toggle{position:fixed;bottom:24px;right:144px;z-index:9990;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(37,99,235,0.38);display:flex;align-items:center;justify-content:center;transition:box-shadow 0.2s,transform 0.18s;font-family:Poppins,sans-serif;}',
         '#_cc_toggle:hover{box-shadow:0 6px 24px rgba(37,99,235,0.52);transform:scale(1.07);}',
         '#_cc_toggle:active{transform:scale(0.95);}',
         '#_cc_toggle svg{width:22px;height:22px;flex-shrink:0;}',
         '#_cc_badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;background:#ef4444;border-radius:999px;font-size:0.62rem;font-weight:700;color:#fff;display:none;align-items:center;justify-content:center;padding:0 3px;border:2px solid #fff;}',
-        '#_cc_panel{position:fixed;bottom:88px;right:84px;z-index:9989;width:500px;height:520px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,0.16);border:1px solid #e2e8f0;font-family:Poppins,sans-serif;display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transition:transform 0.22s cubic-bezier(.4,0,.2,1),opacity 0.22s ease;}',
+        '#_cc_panel{position:fixed;bottom:88px;right:144px;z-index:9989;width:500px;height:520px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,0.16);border:1px solid #e2e8f0;font-family:Poppins,sans-serif;display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;transition:transform 0.22s cubic-bezier(.4,0,.2,1),opacity 0.22s ease;}',
         '#_cc_panel._cc_hidden{transform:scale(0.88) translateY(8px);opacity:0;pointer-events:none;}',
         '@media(max-width:560px){#_cc_panel{width:calc(100vw - 16px);right:8px;bottom:80px;height:85vh;}}',
         '#_cc_head{background:linear-gradient(135deg,#2563eb,#1d4ed8);padding:11px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}',
