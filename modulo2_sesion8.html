@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -7,8 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <title>Módulo 2: Introducción a la Mecánica Clásica</title>
+    <title>Módulo 2 - Sesión 1</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <style>
         .topbar { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08); }
         .topbar .profile-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; cursor: pointer; }
@@ -29,15 +30,12 @@
             grid-template-columns: 1fr;
             gap: 12px;
         }
-        @media (min-width: 900px) {
-            .sesiones-list {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        .sesion-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); max-width: 980px; }
+        .sesion-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); width: 100%; }
         .sesion-card h3 { margin: 0 0 6px; color: #1e3a8a; font-size: 1rem; }
         .sesion-card p { margin: 0 0 10px; color: #475569; font-size: 0.9rem; line-height: 1.45; }
         .sesion-meta { font-size: 0.8rem; color: #64748b; font-weight: 600; margin-bottom: 12px; }
+        .video-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0f172a; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+        .video-embed video { position: absolute; inset: 0; width: 100%; height: 100%; }
         .modulo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-modulo { border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 0.88rem; text-decoration: none; cursor: pointer; display: inline-block; }
         .btn-modulo-primary { background: #2563eb; color: #fff; }
@@ -45,6 +43,8 @@
         .btn-modulo-sec { background: #e2e8f0; color: #0f172a; }
         .btn-modulo-sec:hover { background: #cbd5e1; }
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body onload="verificarSesion();">
 <div class="container">
@@ -54,6 +54,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -63,7 +64,7 @@
     </aside>
     <div style="width:100%;">
 <header class="topbar">
-    <div class="topbar-left"><h2>Módulo 2</h2></div>
+    <div class="topbar-left"><h2>Módulo 2 - Sesión 1</h2></div>
     <div class="topbar-right">
         <div class="course-search-wrap">
             <input id="topbarCourseInput" list="topbarCourseList" type="text" placeholder="Escribe un curso...">
@@ -88,8 +89,22 @@
 </header>
 <main class="modulo-page fade-in">
     <section class="modulo-hero">
-        <h1>Módulo 2: Introducción a la Mecánica Clásica</h1>
-        <p>En este módulo encontrarás las sesiones del segundo bloque del curso. Debes avanzar en orden para desbloquear las siguientes sesiones.</p>
+        <h1>Módulo 2 - Sesión 1</h1>
+        <p>Introducción a la Mecánica Clásica</p>
+    </section>
+    <section class="sesiones-list">
+        <article class="sesion-card">
+            <h3>Video de la sesión</h3>
+            <div class="video-embed">
+                <video id="sesion2_1Video" controls playsinline>
+                    <source id="sesion2_1VideoSource" src="" type="video/mp4">
+                    Tu navegador no soporta reproducción de video.
+                </video>
+            </div>
+            <p id="videoError" class="sesion-meta" hidden></p>
+            <p id="sesion2_1Estado" class="sesion-meta">Estado: pendiente</p>
+            <button type="button" class="btn-modulo btn-modulo-sec" id="btnCompletarSesion2_1" onclick="toggleSesionCompletada()">Marcar como completada</button>
+        </article>
     </section>
     <section class="progreso-box">
         <div class="progreso-head">
@@ -101,58 +116,81 @@
         </div>
         <p class="progreso-desc" id="progresoModulo2Desc">0 de 9 sesiones completadas</p>
     </section>
-    <section class="sesiones-list" id="sesionesModulo2">
-        <!-- Sesiones generadas por JS -->
-    </section>
     <div class="modulo-actions">
-        <a class="btn-modulo btn-modulo-sec" href="nivel1.html">Regresar</a>
-        <a class="btn-modulo btn-modulo-primary" href="cursos.html">Ir a cursos</a>
+        <a class="btn-modulo btn-modulo-sec" href="modulo2.html">Volver al módulo</a>
+        <a class="btn-modulo btn-modulo-primary" href="nivel1.html">Regresar al curso</a>
+        <button type="button" class="btn-modulo btn-modulo-primary" onclick="irSiguienteSesion()">Siguiente sesión →</button>
     </div>
 </main>
     </div>
 </div>
+<script src="video-config.js" defer></script>
 <script src="app.js" defer></script>
 <script>
 (function() {
     var CURSO_ID = 'mecanica_nivel1';
-    var MODULO_ID = 'modulo2';
     var TOTAL_SESIONES = 9;
+    var SESION_NUM = Number(location.pathname.match(/modulo2_sesion(\d+)\.html$/i)[1]);
     function loadTopbarAvatar() {
         var topbarAvatar = document.getElementById('topbarAvatar');
         if (!topbarAvatar) return;
         var avatar = localStorage.getItem('perfilAvatar') || localStorage.getItem('avatar') || localStorage.getItem('userAvatar') || localStorage.getItem('profilePhoto') || localStorage.getItem('profileImage') || localStorage.getItem('avatarUrl');
         if (typeof aplicarAvatarSeguro === 'function') aplicarAvatarSeguro(topbarAvatar, avatar);
     }
-    function renderSesionesModulo2() {
-        var cont = document.getElementById('sesionesModulo2');
-        if (!cont) return;
-        cont.innerHTML = '';
+    window.renderEstadoSesion = function() {
+        var completada = estaSesionCompletada(CURSO_ID, 2, SESION_NUM);
+        document.getElementById('sesion2_1Estado').textContent = completada ? 'Estado: completada' : 'Estado: pendiente';
+        document.getElementById('btnCompletarSesion2_1').textContent = completada ? 'Marcar como pendiente' : 'Marcar como completada';
         var completadas = 0;
         for (var i = 1; i <= TOTAL_SESIONES; i++) {
-            var sesionCompletada = (typeof estaSesionCompletada === 'function') ? estaSesionCompletada(CURSO_ID, 2, i) : false;
-            if (sesionCompletada) completadas++;
-            var bloqueada = (i > 1 && !((typeof estaSesionCompletada === 'function') ? estaSesionCompletada(CURSO_ID, 2, i-1) : false));
-            var card = document.createElement('article');
-            card.className = 'sesion-card';
-            card.innerHTML = '<h3>Módulo 2 - Sesión ' + i + '</h3>' +
-                '<p class="sesion-meta">Estado: ' + (sesionCompletada ? 'completada' : (bloqueada ? 'bloqueada' : 'pendiente')) + '</p>' +
-                '<a class="btn-modulo btn-modulo-primary" href="modulo2_sesion' + i + '.html" ' + (bloqueada ? 'style="pointer-events:none;opacity:0.5;" tabindex="-1" aria-disabled="true"' : '') + '>Entrar a la sesión</a>';
-            cont.appendChild(card);
+            if (estaSesionCompletada(CURSO_ID, 2, i)) completadas++;
         }
-        // Progreso
         var pct = Math.round((completadas / TOTAL_SESIONES) * 100);
-        var pctEl = document.getElementById('progresoModulo2Pct');
-        var fill = document.getElementById('progresoModulo2Fill');
-        var desc = document.getElementById('progresoModulo2Desc');
-        if (pctEl) pctEl.textContent = pct + '%';
-        if (fill) fill.style.width = pct + '%';
-        if (desc) desc.textContent = completadas + ' de ' + TOTAL_SESIONES + ' sesiones completadas';
-    }
+        document.getElementById('progresoModulo2Pct').textContent = pct + '%';
+        document.getElementById('progresoModulo2Fill').style.width = pct + '%';
+        document.getElementById('progresoModulo2Desc').textContent = completadas + ' de ' + TOTAL_SESIONES + ' sesiones completadas';
+    };
+    window.toggleSesionCompletada = function() {
+        marcarSesionCompletada(CURSO_ID, 2, SESION_NUM, !estaSesionCompletada(CURSO_ID, 2, SESION_NUM));
+        renderEstadoSesion();
+    };
+    window.irSiguienteSesion = function() {
+        if (!estaSesionCompletada(CURSO_ID, 2, SESION_NUM)) {
+            mostrarModal('Primero debes completar esta sesión.');
+            return;
+        }
+        window.location.href = SESION_NUM < TOTAL_SESIONES
+            ? 'modulo2_sesion' + (SESION_NUM + 1) + '.html'
+            : 'modulo3_sesion1.html';
+    };
     document.addEventListener('DOMContentLoaded', function() {
         loadTopbarAvatar();
-        renderSesionesModulo2();
+        document.title = 'Módulo 2 - Sesión ' + SESION_NUM;
+        document.querySelector('.topbar-left h2').textContent = document.title;
+        document.querySelector('.modulo-hero h1').textContent = document.title;
+        if (SESION_NUM > 1 && !estaSesionCompletada(CURSO_ID, 2, SESION_NUM - 1)) {
+            mostrarModal('Debes completar la sesión anterior para acceder a esta.', function() {
+                window.location.href = 'modulo2.html';
+            });
+            return;
+        }
+        renderEstadoSesion();
+        var videoCargado = applyExternalVideoSource({
+            courseId: CURSO_ID,
+            moduleId: 'modulo2',
+            sessionNumber: SESION_NUM,
+            videoId: 'sesion2_1Video',
+            sourceId: 'sesion2_1VideoSource'
+        });
+        if (!videoCargado) {
+            var error = document.getElementById('videoError');
+            error.textContent = 'No hay un video configurado para esta sesión.';
+            error.hidden = false;
+        }
     });
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
+

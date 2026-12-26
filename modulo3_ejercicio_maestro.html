@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <title>Módulo 3 - Sesión 9 Ejercicio Maestro</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <style>
         .topbar { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 1px 12px rgba(0,0,0,0.08); }
         .topbar .profile-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; cursor: pointer; }
@@ -75,6 +76,8 @@
         .tarea-item:nth-child(8) { animation-delay: 0.74s; }
         .tarea-item:nth-child(9) { animation-delay: 0.81s; }
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body onload="verificarSesion();">
 <div class="container">
@@ -84,6 +87,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -158,8 +162,8 @@
                 <text x="406" y="127" text-anchor="middle" font-family="Poppins,sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">v = 58 m/s</text>
                 <!-- datos fase 1 -->
                 <rect x="140" y="55" width="200" height="46" rx="6" fill="#fff" stroke="#bfdbfe" stroke-width="1.2"/>
-                <text x="240" y="73" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#0f172a" font-weight="700">d = 1200 m  |  t = 16 s</text>
-                <text x="240" y="90" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#2563eb">a = ?  |  F = ?  |  P = ?</text>
+                <text class="svg-on-light" x="240" y="73" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#0f172a" font-weight="700">d = 1200 m  |  t = 16 s</text>
+                <text class="svg-on-light" x="240" y="90" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#2563eb">a = ?  |  F = ?  |  P = ?</text>
 
                 <!-- ====== FASE 2 ====== -->
                 <!-- auto fase 2 -->
@@ -174,8 +178,8 @@
                 <text x="537" y="148" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#dc2626" font-weight="700">35°</text>
                 <!-- datos fase 2 -->
                 <rect x="570" y="55" width="200" height="46" rx="6" fill="#fff" stroke="#fecaca" stroke-width="1.2"/>
-                <text x="670" y="73" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#0f172a" font-weight="700">d = 210 m  |  v final = 0</text>
-                <text x="670" y="90" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#dc2626">a = ?  |  W = ?  |  J = ?</text>
+                <text class="svg-on-light" x="670" y="73" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#0f172a" font-weight="700">d = 210 m  |  v final = 0</text>
+                <text class="svg-on-light" x="670" y="90" text-anchor="middle" font-family="Courier New,monospace" font-size="10" fill="#dc2626">a = ?  |  W = ?  |  J = ?</text>
 
                 <!-- etiqueta Ek max -->
                 <text x="450" y="188" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" fill="#059669" font-weight="700">Ek máx @ v = 58 m/s → Ek = ?</text>
@@ -244,7 +248,7 @@
         <div class="progreso-bar">
             <div class="progreso-fill" id="progresoModulo3Fill"></div>
         </div>
-        <p class="progreso-desc" id="progresoModulo3Desc">0 de 9 sesiones completadas</p>
+        <p class="progreso-desc" id="progresoModulo3Desc">0 de 22 sesiones completadas</p>
     </section>
 
     <div class="modulo-actions">
@@ -260,14 +264,14 @@
 (function() {
     var CURSO_ID = 'mecanica_nivel1';
     var MODULO_NUM = 3;
-    var TOTAL_SESIONES = 9;
+    var TOTAL_SESIONES = 22;
     var MAESTRO_KEY = 'idmc_ejercicio_maestro_m3';
 
-    window.verificarSesion = function() {
+    function iniciarEjercicio() {
         loadTopbarAvatar();
         renderEstado();
         renderProgreso();
-    };
+    }
 
     function loadTopbarAvatar() {
         var el = document.getElementById('topbarAvatar');
@@ -319,8 +323,9 @@
         window.location.href = 'home.html';
     };
 
-    window.addEventListener('DOMContentLoaded', function() { window.verificarSesion(); });
+    window.addEventListener('DOMContentLoaded', iniciarEjercicio);
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>

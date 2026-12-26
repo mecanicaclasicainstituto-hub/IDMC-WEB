@@ -11,6 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Sombras mejoradas para comodidad visual -->
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <!-- Todo el CSS crítico inline: cero peticiones bloqueantes -->
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,8 +69,11 @@
         @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
         .hero img { animation: float 3.5s ease-in-out infinite; }
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<div id="landingThemeControl" class="landing-theme-control"></div>
 <div class="hero fade-in">
     <img src="Icono IDMC.png" alt="Instituto de Mecánica Clásica" fetchpriority="high" decoding="async" width="180">
     <h1>Instituto de Mecánica Clásica</h1>

@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shadow-enhancements.css">
     <script>
         (function() {
             var logged = localStorage.getItem('sesion') === 'activa' || !!localStorage.getItem('sesionUsuario') || !!localStorage.getItem('usuario');
@@ -202,46 +203,9 @@
         .curso-card.visible {
             display: flex;
         }
-        .curso-lock-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #fff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            letter-spacing: 0.4px;
-        }
-        .curso-precio {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #4a90d9;
-            margin: 6px 0 10px;
-        }
-        .btn-adquirir {
-            background: linear-gradient(135deg, #2563eb, #4a90d9);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 0;
-            width: 100%;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s;
-            margin-top: auto;
-        }
-        .btn-adquirir:hover { opacity: 0.88; }
-        .proximamente-label {
-            font-size: 0.78rem;
-            color: #aaa;
-            text-align: center;
-            margin-top: 6px;
-        }
-
     </style>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 </head>
 
 <body onload="if (typeof mostrarUsuario === 'function') mostrarUsuario(); if (typeof updateAuthButtons === 'function') updateAuthButtons();">
@@ -256,6 +220,7 @@
             <li><a href="lobby.html">Lobby</a></li>
             <li><a href="cursos.html">Cursos</a></li>
             <li><a href="tu_progreso.html">Tu progreso</a></li>
+            <li><a href="listas.html">Listas</a></li>
             <li><a href="perfil.html">Perfil</a></li>
             <li><a href="redes_sociales.html">Redes Sociales</a></li>
             <li><a href="comunidad.html">Comunidad</a></li>
@@ -276,7 +241,7 @@
     <div style="width:100%;">
 
         <header class="topbar">
-            <div class="topbar-left"><h2>Cursos</h2></div>
+            <div class="topbar-left" style="display:flex;align-items:center;gap:10px;"><img src="USA ESTE ICONO ES SUPER PNG.png" alt="IDMC" style="width:36px;height:auto;"><h2>Cursos</h2></div>
             <div class="topbar-right">
                                 <div class="course-search-wrap">
                     <input id="topbarCourseInput" list="topbarCourseList" type="text" placeholder="Escribe un curso...">
@@ -381,7 +346,7 @@
                     <h2>Mecánica Clásica Nivel I</h2>
                     <p>Fundamentos de cinemática, dinámica y leyes de Newton.</p>
                     <p class="curso-precio">$200 MXN</p>
-                    <button class="btn-adquirir" id="btnCursoMecanicaNivel1" onclick="window.location.href='curso_mecanica_nivel1.html'">Ver detalles</button>
+                    <button class="btn-adquirir" id="btnCursoMecanicaNivel1" onclick="window.location.href='cursos/curso_mecanica_nivel1.html'">Ver detalles</button>
                     <p class="proximamente-label">Acceso inmediato al pagar</p>
                 </div>
 
@@ -395,7 +360,7 @@
                     <h2>Mecánica Clásica Nivel II</h2>
                     <p>Trabajo, energía, impulso, rotación y cuerpo rígido.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_mecanica_nivel2.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_mecanica_nivel2.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -409,7 +374,7 @@
                     <h2>Mecánica Clásica Nivel III</h2>
                     <p>Mecánica lagrangiana, hamiltoniana y sistemas avanzados.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_mecanica_nivel3.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_mecanica_nivel3.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -423,7 +388,7 @@
                     <h2>Electromagnetismo Clásico Nivel I</h2>
                     <p>Cargas eléctricas, campo y potencial eléctrico, ley de Gauss.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_electromagnetismo_nivel1.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_electromagnetismo_nivel1.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -437,7 +402,7 @@
                     <h2>Electromagnetismo Clásico Nivel II</h2>
                     <p>Magnetostática, ley de Ampère, inducción y ley de Faraday.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_electromagnetismo_nivel2.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_electromagnetismo_nivel2.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -451,7 +416,7 @@
                     <h2>Electromagnetismo Clásico Nivel III</h2>
                     <p>Ecuaciones de Maxwell, ondas electromagnéticas y relatividad.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_electromagnetismo_nivel3.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_electromagnetismo_nivel3.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -465,7 +430,7 @@
                     <h2>Mecánica de Fluidos I</h2>
                     <p>Propiedades de los fluidos, estática y principio de Bernoulli.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_fluidos_nivel1.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_fluidos_nivel1.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -479,7 +444,7 @@
                     <h2>Mecánica de Fluidos II</h2>
                     <p>Flujo interno, externo, capa límite y número de Reynolds.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_fluidos_nivel2.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_fluidos_nivel2.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -493,7 +458,7 @@
                     <h2>Mecánica de Fluidos III</h2>
                     <p>Flujo compresible, turbulencia y aplicaciones en ingeniería.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_fluidos_nivel3.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_fluidos_nivel3.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -507,7 +472,7 @@
                     <h2>Matemática Aplicada a la Física e Ingeniería</h2>
                     <p>Cálculo, álgebra lineal, ecuaciones diferenciales y series.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_matematica_aplicada.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_matematica_aplicada.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -521,7 +486,7 @@
                     <h2>Álgebra Lineal</h2>
                     <p>Vectores, matrices, determinantes, transformaciones lineales y espacios vectoriales.</p>
                     <p class="curso-precio" style="color:#16a34a;">Gratis</p>
-                    <button class="btn-adquirir" style="background: linear-gradient(135deg, #16a34a, #22c55e);" onclick="window.location.href='curso_algebra_lineal.html'">Ver detalles</button>
+                    <button class="btn-adquirir" style="background: linear-gradient(135deg, #16a34a, #22c55e);" onclick="window.location.href='cursos/curso_algebra_lineal.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -535,7 +500,7 @@
                     <h2>Cálculo Vectorial</h2>
                     <p>Gradiente, divergencia, rotacional, integrales de línea y de superficie, teoremas de Gauss y Stokes.</p>
                     <p class="curso-precio" style="color:#16a34a;">Gratis</p>
-                    <button class="btn-adquirir" style="background: linear-gradient(135deg, #14532d, #16a34a 60%, #4ade80);" onclick="window.location.href='curso_calculo_vectorial.html'">Ver detalles</button>
+                    <button class="btn-adquirir" style="background: linear-gradient(135deg, #14532d, #16a34a 60%, #4ade80);" onclick="window.location.href='cursos/curso_calculo_vectorial.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -549,7 +514,7 @@
                     <h2>Neumática Básica</h2>
                     <p>Fundamentos de sistemas neumáticos: componentes, circuitos, válvulas y actuadores de aire comprimido.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_neumatica_basica.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_neumatica_basica.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -563,7 +528,7 @@
                     <h2>Electroneumática</h2>
                     <p>Integración de circuitos neumáticos con control eléctrico: relevadores, electroválvulas y automatismos secuenciales.</p>
                     <p class="curso-precio">Precio por definir</p>
-                    <button class="btn-adquirir" onclick="window.location.href='curso_electroneumatica.html'">Ver detalles</button>
+                    <button class="btn-adquirir" onclick="window.location.href='cursos/curso_electroneumatica.html'">Ver detalles</button>
                     <p class="proximamente-label">Disponible pronto</p>
                 </div>
 
@@ -633,7 +598,7 @@
         if (usuarioTieneCurso('Mecánica Clásica Nivel I')) {
             btn.textContent = 'Continuar';
             btn.onclick = function() {
-                window.location.href = 'curso_mecanica_nivel1.html';
+                window.location.href = 'cursos/curso_mecanica_nivel1.html';
             };
         }
     });
@@ -672,8 +637,11 @@
     });
 })();
 </script>
+<script src="chat_comunidad_simple.js" defer></script>
 </body>
 </html>
+
+
 
 
 
