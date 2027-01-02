@@ -1,0 +1,3 @@
+# Netlify compara el contenido exacto de las migraciones ya aplicadas:
+# deben conservar siempre finales de línea LF.
+netlify/database/migrations/** text eol=lf
