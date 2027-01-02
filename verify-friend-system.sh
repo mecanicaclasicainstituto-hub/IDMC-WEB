@@ -89,7 +89,7 @@ echo ""
 echo "🗄️  Verificando migración de base de datos..."
 echo ""
 
-MIGRATION="netlify/database/migrations/20261224_create_friend_system/migration.sql"
+MIGRATION="netlify/database/migrations/20261231081500_create_friend_system/migration.sql"
 if [ -f "$MIGRATION" ]; then
     echo -e "${GREEN}✓${NC} Archivo de migración encontrado"
     if grep -q "CREATE TABLE.*users" "$MIGRATION"; then

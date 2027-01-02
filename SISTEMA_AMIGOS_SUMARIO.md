@@ -10,7 +10,7 @@
 - ✅ Tabla `friendships` - Amistades confirmadas
 - ✅ Tabla `blocked_users` - Usuarios bloqueados
 
-#### `netlify/database/migrations/20261224_create_friend_system/`
+#### `netlify/database/migrations/20261231081500_create_friend_system/`
 - ✅ `migration.sql` - Script SQL para crear todas las tablas
 - ✅ `snapshot.json` - Snapshot de Drizzle ORM
 
@@ -111,7 +111,7 @@ IDMC-WEB-main/
 │   │   └── update-user-profile.mts ✨ (NUEVO)
 │   └── database/
 │       └── migrations/
-│           └── 20261224_create_friend_system/
+│           └── 20261231081500_create_friend_system/
 │               ├── migration.sql ✨ (NUEVO)
 │               └── snapshot.json ✨ (NUEVO)
 ├── friend-system.js ✨ (NUEVO)

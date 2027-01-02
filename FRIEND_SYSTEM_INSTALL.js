@@ -31,7 +31,7 @@
  * npm run db:migrate
  * 
  * O manualmente en PostgreSQL:
- * - Copia el contenido de netlify/database/migrations/20261224_create_friend_system/migration.sql
+ * - Copia el contenido de netlify/database/migrations/20261231081500_create_friend_system/migration.sql
  * - Ejecuta en tu base de datos PostgreSQL
  */
 
