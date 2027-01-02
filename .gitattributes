@@ -1,0 +1,3 @@
+# Netlify compares applied migrations byte for byte. Keep LF endings on every
+# OS, otherwise a Windows checkout makes them look modified and blocks deploys.
+netlify/database/migrations/** text eol=lf
