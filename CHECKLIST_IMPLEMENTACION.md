@@ -4,8 +4,8 @@
 
 ### Base de Datos
 - [x] `db/schema.ts` - Tablas de usuarios, solicitudes, amistades y bloqueos
-- [x] `netlify/database/migrations/20261224_create_friend_system/migration.sql`
-- [x] `netlify/database/migrations/20261224_create_friend_system/snapshot.json`
+- [x] `netlify/database/migrations/20261224000000_create_friend_system/migration.sql`
+- [x] `netlify/database/migrations/20261224000000_create_friend_system/snapshot.json`
 
 ### Funciones Netlify
 - [x] `netlify/functions/get-users.mts` - Buscar usuarios

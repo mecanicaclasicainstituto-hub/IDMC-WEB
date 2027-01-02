@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@netlify/database": "^2.0.6",
     "@netlify/functions": "^5.3.0",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
